@@ -36,27 +36,27 @@ jobs:
 
       # 1) Compilation
       - name: Compile (skip tests)
-        run: mvn -B -ntp -DskipTests=true clean package
+        run: mvn -f app/pom.xml -B -ntp -DskipTests=true clean package
 
       # 2) Unit tests
       - name: Run Unit Tests
-        run: mvn -B -ntp test
+        run: mvn -f app/pom.xml -B -ntp test
 
       # 3) Checkstyle
       - name: Run Checkstyle
-        run: mvn -B -ntp checkstyle:checkstyle || true
+        run: mvn -f app/pom.xml -B -ntp checkstyle:checkstyle || true
 
       # 4) PMD
       - name: Run PMD
-        run: mvn -B -ntp pmd:check || true
+        run: mvn -f app/pom.xml -B -ntp pmd:check || true
 
       # 5) SpotBugs
       - name: Run SpotBugs
-        run: mvn -B -ntp com.github.spotbugs:spotbugs-maven-plugin:check || true
+        run: mvn -f app/pom.xml -B -ntp com.github.spotbugs:spotbugs-maven-plugin:check || true
 
       # 6) Spotless (soft check)
       - name: Verify Code Formatting (Spotless, soft)
-        run: mvn -B -ntp spotless:check || echo "⚠️ Spotless found formatting issues (ignored)"
+        run: mvn -f app/pom.xml -B -ntp spotless:check || echo "⚠️ Spotless found formatting issues (ignored)"
 
       # ==== ChatGPT: review all files in package ua.opnu ====
       - name: Collect ua.opnu Java files
@@ -138,8 +138,8 @@ jobs:
           name: reports
           path: |
             chatgpt/chatgpt_report.md
-            target/checkstyle-result.xml
-            target/site/checkstyle.html
-            target/site/pmd.html
-            target/spotbugsXml.xml
+            app/target/checkstyle-result.xml
+            app/target/site/checkstyle.html
+            app/target/site/pmd.html
+            app/target/spotbugsXml.xml
           if-no-files-found: warn

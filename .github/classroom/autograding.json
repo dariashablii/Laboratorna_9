@@ -3,7 +3,7 @@
     {
       "name": "tests",
       "setup": "",
-      "run": "mvn test",
+      "run": "mvn -f app/pom.xml test",
       "input": "",
       "output": "",
       "comparison": "included",
